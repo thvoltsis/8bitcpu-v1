@@ -1,9 +1,9 @@
 # Tiny Tapeout project information
 project:
   title:        "8-bit Custom CPU"
-  author:       "theovolt"
-  discord:      ""
-  description:  "An 8-bit Von Neumann CPU with signed ALU, 16-byte RAM, Live and Program modes"
+  author:       "Theodoros Voltsis"
+  discord:      "voltt05"
+  description:  "An 8-bit Von Neumann CPU with signed ALU, 16-byte RAM, Live/Program modes, and TinyVGA output"
   language:     "SystemVerilog"
   clock_hz:     25175000
 
@@ -34,18 +34,18 @@ pinout:
   ui[7]: "sw_data[7]"
 
   # Outputs (uo_out)
-  uo[0]: "Accumulator bit 0"
-  uo[1]: "Accumulator bit 1"
-  uo[2]: "Accumulator bit 2"
-  uo[3]: "Accumulator bit 3"
-  uo[4]: "Accumulator bit 4"
-  uo[5]: "Accumulator bit 5"
-  uo[6]: "Accumulator bit 6"
-  uo[7]: "Accumulator bit 7"
+  uo[0]: "Acc[0] / VGA R1"
+  uo[1]: "Acc[1] / VGA G1"
+  uo[2]: "Acc[2] / VGA B1"
+  uo[3]: "Acc[3] / VGA VSync"
+  uo[4]: "Acc[4] / VGA R0"
+  uo[5]: "Acc[5] / VGA G0"
+  uo[6]: "Acc[6] / VGA B0"
+  uo[7]: "Acc[7] / VGA HSync"
 
   # Bidirectional pins (uio)
   uio[0]: "Live Mode (Input: 1=Live, 0=RAM)"
-  uio[1]: "VGA Mode (1=VGA, 0=Accumulator)"
+  uio[1]: "VGA Mode (Input: 1=VGA, 0=Accumulator)"
   uio[2]: ""
   uio[3]: "Opcode bit 0 (Input)"
   uio[4]: "Opcode bit 1 (Input)"
