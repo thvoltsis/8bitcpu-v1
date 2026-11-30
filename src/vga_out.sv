@@ -36,7 +36,7 @@ module vga_out (
     assign vsync        = ~((v_cnt >= 10'd490) && (v_cnt < 10'd492));
     assign video_active = (h_cnt < 10'd640) && (v_cnt < 10'd480);
 
-    // 8 τετράγωνα (48x48px) κεντραρισμένα: x=64..575, y=192..239
+    
     logic in_y, in_x_cell, in_box, bit_val;
     assign in_y      = (v_cnt[9:6] == 4'd3) && (v_cnt[5:4] != 2'b11);
     assign in_x_cell = (h_cnt[5:4] != 2'b11);
@@ -65,9 +65,9 @@ module vga_out (
             R = 2'b00; G = 2'b00; B = 2'b00;
         end else if (in_box) begin
             if (bit_val) begin
-                R = 2'b11; G = 2'b11; B = 2'b11; // Άσπρο = 1
+                R = 2'b11; G = 2'b11; B = 2'b11; 
             end else begin
-                R = 2'b01; G = 2'b01; B = 2'b01; // Γκρι = 0
+                R = 2'b01; G = 2'b01; B = 2'b01;
             end
         end else begin
             R = overflow ? 2'b10 : 2'b00;
