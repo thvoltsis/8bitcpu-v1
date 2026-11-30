@@ -5,26 +5,26 @@ module thv_art ();
 endmodule
 
 module tt_um_theovoltsis_cpu(
-    input  logic [7:0] ui_in,    // 8 Διακόπτες (sw_addr & sw_data)
-    output logic [7:0] uo_out,   // 8 LEDs (Accumulator) ή TinyVGA
-    input  logic [7:0] uio_in,   // Αμφίδρομα (Είσοδοι: Opcode, VGA Mode, Live)
-    output logic [7:0] uio_out,  // Αμφίδρομα (Έξοδοι: Overflow flag)
-    output logic [7:0] uio_oe,   // Output Enable
+    input  logic [7:0] ui_in,    
+    output logic [7:0] uo_out,   
+    input  logic [7:0] uio_in,   
+    output logic [7:0] uio_out,  
+    output logic [7:0] uio_oe,   
     input  logic       ena,      
-    input  logic       clk,      // Το ρολόι
-    input  logic       rst_n     // Το Reset
+    input  logic       clk,      
+    input  logic       rst_n     
 );
 
-    // Το uio[7] ρυθμίζεται ως έξοδος (για το Overflow). Τα υπόλοιπα uio[6:0] είναι είσοδοι.
+    
     assign uio_oe = {1'b1, {7{~ena}}};
 
-    // --- Καλωδίωση Εσωτερικών Σημάτων ---
+  
     logic signed [7:0] sw_data;
     logic [3:0]        sw_opcode;
     logic [3:0]        sw_addr;
     logic              live_mode;
     
-    // --- Καλώδια ALU, RAM & VGA ---
+  
     logic [3:0]        alu_op_wire;
     logic signed [7:0] alu_operand_wire;
     logic signed [7:0] alu_result_wire;
@@ -40,18 +40,18 @@ module tt_um_theovoltsis_cpu(
     logic              exec_en;
     logic [7:0]        vga_out_sig;
 
-    // --- Ανάθεση Εξωτερικών Pins (I/O Mapping) ---
+  
     assign sw_data   = ui_in[7:0];  
     assign sw_addr   = ui_in[3:0];  
     
     assign sw_opcode = uio_in[6:3]; 
-    assign live_mode = uio_in[0];    // 0 = Εκτέλεση προγράμματος (RAM), 1 = Χειροκίνητη λειτουργία
+    assign live_mode = uio_in[0];    
     
-    // uio_in[1] = 0 -> Accumulator στα LEDs | uio_in[1] = 1 -> TinyVGA
+  
     assign uo_out    = uio_in[1] ? vga_out_sig : accumulator_wire;
     assign uio_out   = {overflow_flag_wire, 7'b0000000};
 
-    // --- Instantiations (Το Μοντάρισμα) ---
+   
     ram u_ram (
         .clk      (clk),
         .we       (ram_we_wire),
